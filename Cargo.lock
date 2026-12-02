@@ -302,7 +302,7 @@ dependencies = [
  "env_logger",
  "fw-update-interface",
  "fw-update-interface-test-mocks",
- "heapless 0.9.3",
+ "heapless 0.9.4",
  "log",
  "static_cell",
  "tokio",
@@ -577,7 +577,7 @@ dependencies = [
  "embedded-io-async 0.7.0",
  "futures-core",
  "futures-sink",
- "heapless 0.9.3",
+ "heapless 0.9.4",
  "log",
 ]
 
@@ -616,7 +616,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "168297bf80aaf114b3c9ad589bf38b01b3009b9af7f97cd18086c5bbf96f5693"
 dependencies = [
  "embassy-executor-timer-queue",
- "heapless 0.9.3",
+ "heapless 0.9.4",
 ]
 
 [[package]]
@@ -793,7 +793,7 @@ dependencies = [
  "embassy-futures",
  "embassy-sync",
  "generic-array",
- "heapless 0.9.3",
+ "heapless 0.9.4",
  "log",
  "mctp-rs",
  "num_enum",
@@ -823,13 +823,13 @@ dependencies = [
 [[package]]
 name = "embedded-usb-pd"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-usb-pd#c1bc3378b0260c5196b00ff5f7baf6297d9002c8"
+source = "git+https://github.com/OpenDevicePartnership/embedded-usb-pd#adb509bcf4dc1d037fabd0f33b028a1693e8fdde"
 dependencies = [
  "bitfield 0.19.4",
  "bytemuck",
  "defmt 0.3.100",
  "embedded-hal-async",
- "heapless 0.9.3",
+ "heapless 0.9.4",
  "pack1",
 ]
 
@@ -1045,9 +1045,9 @@ dependencies = [
 
 [[package]]
 name = "heapless"
-version = "0.9.3"
+version = "0.9.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25ba4bd83f9415b58b4ed8dc5714c76e626a105be4646c02630ad730ad3b5aa4"
+checksum = "411fdef4df93751117bd9ef8caa0e7f99c65dafec5bd84313eb8e2fdd75e32f2"
 dependencies = [
  "hash32",
  "stable_deref_trait",
@@ -1541,7 +1541,7 @@ dependencies = [
  "embedded-batteries-async",
  "embedded-services",
  "env_logger",
- "heapless 0.9.3",
+ "heapless 0.9.4",
  "log",
  "power-policy-interface",
  "power-policy-interface-test-mocks",
@@ -1905,7 +1905,7 @@ dependencies = [
  "defmt 0.3.100",
  "embedded-services",
  "embedded-usb-pd",
- "heapless 0.9.3",
+ "heapless 0.9.4",
  "log",
  "power-policy-interface",
 ]
@@ -1947,7 +1947,7 @@ dependencies = [
  "embedded-usb-pd",
  "env_logger",
  "fw-update-interface",
- "heapless 0.9.3",
+ "heapless 0.9.4",
  "log",
  "paste",
  "power-policy-interface",
@@ -1969,7 +1969,7 @@ dependencies = [
  "embedded-fans-async",
  "embedded-sensors-hal-async",
  "embedded-services",
- "heapless 0.9.3",
+ "heapless 0.9.4",
  "log",
  "odp-service-common",
  "thermal-service-interface",

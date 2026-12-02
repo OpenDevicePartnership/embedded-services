@@ -124,7 +124,7 @@ impl<'device, Reg: Registration<'device>, Customization: customization::Customiz
         if self
             .state
             .connected_providers
-            .remove(&(psu as *const Reg::Psu as usize))
+            .swap_remove(&(psu as *const Reg::Psu as usize))
         {
             // Determine total requested power draw
             let mut total_power_mw = 0;

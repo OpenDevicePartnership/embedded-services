@@ -418,7 +418,7 @@ impl<'port, Reg: Registration<'port>> Service<'port, Reg> {
 
         if !port_status.is_connected() {
             // Reset battery charging capability status when disconnected
-            let _ = self.ucsi.valid_battery_charging_capability.remove(&port_id);
+            let _ = self.ucsi.valid_battery_charging_capability.swap_remove(&port_id);
         }
 
         if ucsi_event.filter_enabled(self.ucsi.notifications_enabled).is_empty() {

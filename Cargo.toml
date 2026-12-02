@@ -109,7 +109,7 @@ power-policy-interface-test-mocks = { path = "./power-policy-interface-test-mock
 paste = "1.0.15"
 power-policy-service = { path = "./power-policy-service" }
 fixed = "1.23.1"
-heapless = "0.9.2"
+heapless = "0.9.4"
 log = "0.4"
 proc-macro2 = "1.0"
 quote = "1.0"
