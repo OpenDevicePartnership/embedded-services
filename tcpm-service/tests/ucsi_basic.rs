@@ -200,6 +200,19 @@ async fn test_lpm(
     )
     .await;
 
+    // A cancel should be dropped if there is no ongoing command to cancel.
+    execute_and_assert(
+        service,
+        GlobalCommand::PpmCommand(ppm::Command::Cancel),
+        false,
+        GlobalCci {
+            connector_change: GlobalPortId(port_id.0 + 1),
+            ..Default::default()
+        },
+        Ok(None),
+    )
+    .await;
+
     // Acknowledge the connector change.
     info!("Acknowledging CCI for port {}", port_id.0);
     ack_command_and_connector_change(service).await;

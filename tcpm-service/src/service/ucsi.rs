@@ -329,6 +329,15 @@ impl<'port, Reg: Registration<'port>> Service<'port, Reg> {
                         self.set_cci_connector_change(&mut response.cci);
                         return response;
                     }
+                    PpmOutput::OpmNotifyCommandCancel => {
+                        // In pratice this shouldn't be hit because we block on LPM command execution.
+                        // But we need to handle this case and the cancel complete indicator is a useful
+                        // debugging signal if something does go wrong and we end up here.
+                        response.notify_opm = self.ucsi.notifications_enabled.cmd_complete;
+                        response.cci.cancel_complete = true;
+                        self.set_cci_connector_change(&mut response.cci);
+                        return response;
+                    }
                     PpmOutput::OpmNotifyCommandError => {
                         response.notify_opm = self.ucsi.notifications_enabled.cmd_complete;
                         response.cci.cmd_complete = true;
