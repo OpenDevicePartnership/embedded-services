@@ -5,6 +5,7 @@ use embedded_usb_pd::ucsi::ConnectorNumber as _;
 use embedded_usb_pd::ucsi::MapPort as _;
 use embedded_usb_pd::ucsi::v1_2::cci::{Cci, GlobalCci};
 use embedded_usb_pd::ucsi::v1_2::lpm::get_connector_status::{BatteryChargingCapabilityStatus, ConnectorStatusChange};
+use embedded_usb_pd::ucsi::v1_2::ppm::get_error_status;
 use embedded_usb_pd::ucsi::v1_2::ppm::set_notification_enable::NotificationEnable;
 use embedded_usb_pd::ucsi::v1_2::ppm::state_machine::{
     GlobalInput as PpmInput, GlobalOutput as PpmOutput, GlobalStateMachine as StateMachine, InvalidTransition,
@@ -62,6 +63,8 @@ pub(super) struct State {
     pub valid_battery_charging_capability: heapless::index_set::FnvIndexSet<GlobalPortId, MAX_SUPPORTED_PORTS>,
     /// PSU connected
     pub psu_connected: bool,
+    /// Pending error
+    pub pending_error: Option<get_error_status::Information>,
 }
 
 impl<'port, Reg: Registration<'port>> Service<'port, Reg> {
@@ -71,6 +74,7 @@ impl<'port, Reg: Registration<'port>> Service<'port, Reg> {
         self.ucsi.notifications_enabled = NotificationEnable::default();
         self.ucsi.pending_ports.clear();
         self.ucsi.valid_battery_charging_capability.clear();
+        self.ucsi.pending_error = None;
     }
 
     /// Set notification enable implementation
@@ -87,6 +91,15 @@ impl<'port, Reg: Registration<'port>> Service<'port, Reg> {
         ppm::ResponseData::GetCapability(capabilities)
     }
 
+    /// PPM get error status implementation
+    fn process_get_error_status(&mut self) -> ppm::ResponseData {
+        debug!("Get PPM error status: {:?}", self.ucsi.pending_error);
+        ppm::ResponseData::GetErrorStatus(get_error_status::ResponseData {
+            information: self.ucsi.pending_error.take().unwrap_or_default(),
+            vendor: [0u8; _],
+        })
+    }
+
     fn process_ppm_command(&mut self, command: &ucsi::ppm::Command) -> Result<Option<ppm::ResponseData>, PdError> {
         match command {
             ppm::Command::SetNotificationEnable(enable) => {
@@ -94,6 +107,7 @@ impl<'port, Reg: Registration<'port>> Service<'port, Reg> {
                 Ok(None)
             }
             ppm::Command::GetCapability => Ok(Some(self.process_get_capabilities())),
+            ppm::Command::GetErrorStatus => Ok(Some(self.process_get_error_status())),
             // TODO(https://github.com/OpenDevicePartnership/embedded-services/issues/977): Implement `GET_ERROR_STATUS` PPM command
             _ => Ok(None), // Other commands are currently no-ops
         }
@@ -315,7 +329,8 @@ impl<'port, Reg: Registration<'port>> Service<'port, Reg> {
                         }
 
                         // Queue up the next input to complete the command execution flow
-                        if response.data.is_err() {
+                        if let Err(e) = response.data {
+                            self.ucsi.pending_error = Some(e.into());
                             next_input = Some(PpmInput::CommandError);
                         } else {
                             next_input = Some(PpmInput::CommandComplete);
@@ -346,6 +361,8 @@ impl<'port, Reg: Registration<'port>> Service<'port, Reg> {
                         return response;
                     }
                     PpmOutput::AckComplete(ack) => {
+                        // Clear any pending error
+                        self.ucsi.pending_error = None;
                         response.notify_opm = self.ucsi.notifications_enabled.cmd_complete;
                         if ack.command_complete {
                             response.cci.ack_command = true;
