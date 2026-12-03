@@ -4,55 +4,19 @@
 #![allow(clippy::expect_used)]
 #![allow(clippy::panic)]
 
-use embassy_time::with_timeout;
 use embedded_usb_pd::ucsi::v1_2::cci::GlobalCci;
 use embedded_usb_pd::ucsi::v1_2::{GlobalCommand, ResponseData, lpm, ppm};
 use embedded_usb_pd::vdm::{AltModeId, structured::Svid};
-use embedded_usb_pd::{GlobalPortId, LocalPortId, PdError};
+use embedded_usb_pd::{GlobalPortId, LocalPortId};
 use tcpm_interface_test_mocks::controller::{FnCall, ucsi::FnCall as UcsiFnCall};
 
 use common::{
-    DEFAULT_PER_CALL_TIMEOUT, DEFAULT_TEST_DURATION, PowerPolicyServiceReceiver, Test, TestPort, TypeCServiceMutexType,
-    TypeCServiceReceiver,
+    DEFAULT_TEST_DURATION, PowerPolicyServiceReceiver, Test, TestPort, TypeCServiceMutexType, TypeCServiceReceiver,
 };
 
+use crate::common::ucsi::{ack_command, execute_and_assert};
+
 mod common;
-
-async fn execute_and_assert(
-    service: &TypeCServiceMutexType<'_, '_>,
-    command: GlobalCommand,
-    expected_notify_opm: bool,
-    expected_cci: GlobalCci,
-    expected_data: Result<Option<ResponseData>, PdError>,
-) {
-    let response = with_timeout(DEFAULT_PER_CALL_TIMEOUT, async {
-        service.lock().await.process_ucsi_command(&command).await
-    })
-    .await
-    .expect("UCSI command timed out");
-    assert_eq!(response.notify_opm, expected_notify_opm);
-    assert_eq!(response.cci, expected_cci, "unexpected CCI");
-    assert_eq!(response.data, expected_data);
-}
-
-async fn acknowledge_command(service: &TypeCServiceMutexType<'_, '_>) {
-    execute_and_assert(
-        service,
-        GlobalCommand::PpmCommand(ppm::Command::AckCcCi(ppm::ack_cc_ci::Args {
-            ack: ppm::ack_cc_ci::Ack {
-                command_complete: true,
-                ..Default::default()
-            },
-        })),
-        true,
-        GlobalCci {
-            ack_command: true,
-            ..Default::default()
-        },
-        Ok(None),
-    )
-    .await;
-}
 
 struct TestGetCamSupported {
     alt_modes_count: usize,
@@ -99,7 +63,7 @@ impl Test for TestGetCamSupported {
             Ok(None),
         )
         .await;
-        acknowledge_command(service).await;
+        ack_command(service).await;
 
         let mut expected_commands = Vec::new();
         let mut cam_supported = lpm::get_cam_supported::ResponseData::default();
@@ -168,7 +132,7 @@ impl Test for TestGetCamSupported {
             assert!(mock.fn_calls.is_empty());
             assert!(mock.next_result_execute_lpm_command.is_empty());
         }
-        acknowledge_command(service).await;
+        ack_command(service).await;
     }
 }
 
