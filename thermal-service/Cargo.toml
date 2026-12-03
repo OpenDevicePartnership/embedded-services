@@ -25,7 +25,7 @@ embedded-sensors-hal-async = "0.3.0"
 
 [dev-dependencies]
 critical-section = { workspace = true, features = ["std"] }
-embassy-sync = { workspace = true, features = ["std"] }
+embassy-sync = { workspace = true }
 embassy-time = { workspace = true, features = ["std", "generic-queue-8"] }
 tokio = { workspace = true, features = ["rt", "macros", "time"] }
 
