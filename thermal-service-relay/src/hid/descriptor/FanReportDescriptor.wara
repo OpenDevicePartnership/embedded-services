@@ -1,0 +1,66 @@
+# TODO - these usage page / usages are provisional, we'll need to write up a HUTTR proposal and renumber these to whatever that lands on
+
+[[usagePage]]
+id = 0xFFED
+name = "Vendor Thermal Device"
+
+    [[usagePage.usage]]
+    id = 0x1
+    name = "Temperature Sensor Device"
+    types = ['CA']
+
+    [[usagePage.usage]]
+    id = 0x02
+    name = "Fan Device"
+    types = ['CA']
+
+    [[usagePage.usage]]
+    id = 0x10
+    name = "Device ID"
+    types = ['DV'] # string ID
+
+    [[usagePage.usage]]
+    id = 0x20
+    name = "Fan Speed"
+    types = ['DV']
+
+    [[usagePage.usage]]
+    id = 0x21
+    name = "Sensor Temperature"
+    types = ['DV']
+
+    [[usagePage.usage]]
+    id = 0x22
+    name = "Min Polling Temperature"
+    types = ['DV']
+
+    [[usagePage.usage]]
+    id = 0x23
+    name = "Max Polling Temperature"
+    types = ['DV']
+
+    [[usagePage.usage]]
+    id = 0x24
+    name = "Polling Rate"
+    types = ['DV']
+
+
+[[applicationCollection]]
+usage = ['Vendor Thermal Device', 'Fan Device']
+    [[applicationCollection.featureReport]]
+        [[applicationCollection.featureReport.variableItem]]
+        usage = ['Vendor Thermal Device', 'Device ID']
+        logicalValueRange = [0, 255]
+        count = 8
+        reportFlags = ['constant']
+
+    [[applicationCollection.inputReport]]
+        [[applicationCollection.inputReport.variableItem]]
+        usage = ['Vendor Thermal Device', 'Fan Speed']
+        logicalValueRange = [0, 8191]
+
+    [[applicationCollection.outputReport]]
+        [[applicationCollection.outputReport.variableItem]]
+        usage = ['Vendor Thermal Device', 'Fan Speed']
+        logicalValueRange = [0, 8190]
+        reportFlags = ['nullstate']

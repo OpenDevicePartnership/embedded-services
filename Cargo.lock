@@ -1990,10 +1990,17 @@ dependencies = [
 name = "thermal-service-relay"
 version = "0.1.0"
 dependencies = [
+ "bitfield 0.17.0",
+ "critical-section",
  "defmt 0.3.100",
+ "embassy-time",
  "embedded-services",
+ "log",
  "num_enum",
+ "paste",
  "thermal-service-interface",
+ "tokio",
+ "typenum",
  "uuid",
 ]
 
