@@ -76,6 +76,7 @@ async fn test_lpm(
         true,
         GlobalCci {
             cmd_complete: true,
+            data_len: 16,
             ..Default::default()
         },
         Ok(Some(UcsiResponseData::Ppm(ppm::ResponseData::GetErrorStatus(
@@ -98,6 +99,7 @@ async fn test_lpm(
         true,
         GlobalCci {
             cmd_complete: true,
+            data_len: 16,
             ..Default::default()
         },
         Ok(Some(UcsiResponseData::Ppm(ppm::ResponseData::GetErrorStatus(
@@ -163,11 +165,73 @@ async fn test_lpm(
         true,
         GlobalCci {
             cmd_complete: true,
+            data_len: 16,
             ..Default::default()
         },
         Ok(Some(UcsiResponseData::Ppm(ppm::ResponseData::GetErrorStatus(
             ppm::get_error_status::ResponseData {
                 information: ppm::get_error_status::Information::default(),
+                vendor: [0u8; _],
+            },
+        )))),
+    )
+    .await;
+    ack_command(service).await;
+
+    // Check an error is generated for an invalid PPM state transition
+    {
+        let mut mock = port.mock.lock().await;
+        mock.next_result_execute_lpm_command
+            .push_back(Err(PdError::IncompatiblePartner));
+    }
+    execute_and_assert(
+        service,
+        get_connector_status_command(port_id),
+        true,
+        GlobalCci {
+            cmd_complete: true,
+            error: true,
+            ..Default::default()
+        },
+        Err(PdError::IncompatiblePartner),
+    )
+    .await;
+
+    // Shouldn't ack after a command fails
+    execute_and_assert(
+        service,
+        GlobalCommand::PpmCommand(ppm::Command::AckCcCi(ppm::ack_cc_ci::Args {
+            ack: Ack {
+                command_complete: true,
+                ..Default::default()
+            },
+        })),
+        true,
+        GlobalCci {
+            cmd_complete: true,
+            error: true,
+            ..Default::default()
+        },
+        Err(PdError::Failed),
+    )
+    .await;
+
+    // The above should have set an error
+    execute_and_assert(
+        service,
+        GlobalCommand::PpmCommand(ppm::Command::GetErrorStatus),
+        true,
+        GlobalCci {
+            cmd_complete: true,
+            data_len: 16,
+            ..Default::default()
+        },
+        Ok(Some(UcsiResponseData::Ppm(ppm::ResponseData::GetErrorStatus(
+            ppm::get_error_status::ResponseData {
+                information: ppm::get_error_status::Information {
+                    undefined: true,
+                    ..Default::default()
+                },
                 vendor: [0u8; _],
             },
         )))),

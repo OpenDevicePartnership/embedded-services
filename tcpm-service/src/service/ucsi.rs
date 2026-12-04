@@ -289,6 +289,7 @@ impl<'port, Reg: Registration<'port>> Service<'port, Reg> {
                 self.ucsi.ppm_state_machine.consume(next_input)
             } else {
                 error!("Unexpected end of state machine processing");
+                self.ucsi.pending_error = Some(PdError::InvalidMode.into());
                 return UcsiResponse {
                     notify_opm: true,
                     cci: Cci::new_command_error(),
@@ -300,6 +301,7 @@ impl<'port, Reg: Registration<'port>> Service<'port, Reg> {
                 Ok(output) => output,
                 Err(e @ InvalidTransition { .. }) => {
                     error!("PPM state machine transition failed: {:#?}", e);
+                    self.ucsi.pending_error = Some(PdError::Failed.into());
                     return UcsiResponse {
                         notify_opm: true,
                         cci: Cci::new_command_error(),
@@ -309,89 +311,92 @@ impl<'port, Reg: Registration<'port>> Service<'port, Reg> {
             };
 
             match output {
-                Some(ppm_output) => match ppm_output {
-                    PpmOutput::ExecuteCommand(command) => {
-                        match command {
-                            ucsi::GlobalCommand::PpmCommand(ppm_command) => {
-                                response.data = self
-                                    .process_ppm_command(ppm_command)
-                                    .map(|inner| inner.map(ResponseData::Ppm));
+                Some(ppm_output) => {
+                    match ppm_output {
+                        PpmOutput::ExecuteCommand(command) => {
+                            match command {
+                                ucsi::GlobalCommand::PpmCommand(ppm_command) => {
+                                    response.data = self.process_ppm_command(ppm_command).map(|inner| {
+                                        response.cci.data_len =
+                                            inner.as_ref().map_or(0, ppm::ResponseData::data_len) as u8;
+                                        inner.map(ResponseData::Ppm)
+                                    });
+                                }
+                                ucsi::GlobalCommand::LpmCommand(lpm_command) => {
+                                    response.data = self.process_lpm_command(lpm_command).await.map(|inner| {
+                                        response.cci.data_len = inner.data_len_override.unwrap_or_else(|| {
+                                            inner.data.as_ref().map_or(0, lpm::ResponseData::data_len)
+                                        }) as u8;
+                                        inner.data.map(ResponseData::Lpm)
+                                    });
+                                }
                             }
-                            ucsi::GlobalCommand::LpmCommand(lpm_command) => {
-                                response.data = self.process_lpm_command(lpm_command).await.map(|inner| {
-                                    response.cci.data_len = inner
-                                        .data_len_override
-                                        .unwrap_or_else(|| inner.data.as_ref().map_or(0, lpm::ResponseData::data_len))
-                                        as u8;
-                                    inner.data.map(ResponseData::Lpm)
-                                });
+
+                            // Queue up the next input to complete the command execution flow
+                            if let Err(e) = response.data {
+                                self.ucsi.pending_error = Some(e.into());
+                                next_input = Some(PpmInput::CommandError);
+                            } else {
+                                next_input = Some(PpmInput::CommandComplete);
                             }
-                        }
 
-                        // Queue up the next input to complete the command execution flow
-                        if let Err(e) = response.data {
-                            self.ucsi.pending_error = Some(e.into());
-                            next_input = Some(PpmInput::CommandError);
-                        } else {
-                            next_input = Some(PpmInput::CommandComplete);
+                            // Don't return yet, need to inform state machine that command is complete
                         }
-
-                        // Don't return yet, need to inform state machine that command is complete
-                    }
-                    PpmOutput::OpmNotifyCommandComplete => {
-                        response.notify_opm = self.ucsi.notifications_enabled.cmd_complete;
-                        response.cci.cmd_complete = true;
-                        self.set_cci_connector_change(&mut response.cci);
-                        return response;
-                    }
-                    PpmOutput::OpmNotifyCommandCancel => {
-                        // In pratice this shouldn't be hit because we block on LPM command execution.
-                        // But we need to handle this case and the cancel complete indicator is a useful
-                        // debugging signal if something does go wrong and we end up here.
-                        response.notify_opm = self.ucsi.notifications_enabled.cmd_complete;
-                        response.cci.cancel_complete = true;
-                        self.set_cci_connector_change(&mut response.cci);
-                        return response;
-                    }
-                    PpmOutput::OpmNotifyCommandError => {
-                        response.notify_opm = self.ucsi.notifications_enabled.cmd_complete;
-                        response.cci.cmd_complete = true;
-                        response.cci.error = true;
-                        self.set_cci_connector_change(&mut response.cci);
-                        return response;
-                    }
-                    PpmOutput::AckComplete(ack) => {
-                        // Clear any pending error
-                        self.ucsi.pending_error = None;
-                        response.notify_opm = self.ucsi.notifications_enabled.cmd_complete;
-                        if ack.command_complete {
-                            response.cci.ack_command = true;
+                        PpmOutput::OpmNotifyCommandComplete => {
+                            response.notify_opm = self.ucsi.notifications_enabled.cmd_complete;
+                            response.cci.cmd_complete = true;
+                            self.set_cci_connector_change(&mut response.cci);
+                            return response;
                         }
-
-                        if ack.connector_change {
-                            self.ack_connector_change(&mut response.cci).await;
+                        PpmOutput::OpmNotifyCommandCancel => {
+                            // In pratice this shouldn't be hit because we block on LPM command execution.
+                            // But we need to handle this case and the cancel complete indicator is a useful
+                            // debugging signal if something does go wrong and we end up here.
+                            response.notify_opm = self.ucsi.notifications_enabled.cmd_complete;
+                            response.cci.cancel_complete = true;
+                            self.set_cci_connector_change(&mut response.cci);
+                            return response;
                         }
+                        PpmOutput::OpmNotifyCommandError => {
+                            response.notify_opm = self.ucsi.notifications_enabled.cmd_complete;
+                            response.cci.cmd_complete = true;
+                            response.cci.error = true;
+                            self.set_cci_connector_change(&mut response.cci);
+                            return response;
+                        }
+                        PpmOutput::AckComplete(ack) => {
+                            // Clear any pending error
+                            self.ucsi.pending_error = None;
+                            response.notify_opm = self.ucsi.notifications_enabled.cmd_complete;
+                            if ack.command_complete {
+                                response.cci.ack_command = true;
+                            }
 
-                        return response;
+                            if ack.connector_change {
+                                self.ack_connector_change(&mut response.cci).await;
+                            }
+
+                            return response;
+                        }
+                        PpmOutput::ResetComplete => {
+                            // Resets don't follow the normal command execution flow
+                            // So do any reset processing here
+                            self.process_ppm_reset();
+                            // Don't notify OPM because it'll poll
+                            response.notify_opm = false;
+                            response.cci = Cci::new_reset_complete();
+                            self.set_cci_connector_change(&mut response.cci);
+                            return response;
+                        }
+                        PpmOutput::OpmNotifyBusy => {
+                            // Notify if notifications are enabled in general
+                            response.notify_opm = !self.ucsi.notifications_enabled.is_empty();
+                            response.cci.busy = true;
+                            self.set_cci_connector_change(&mut response.cci);
+                            return response;
+                        }
                     }
-                    PpmOutput::ResetComplete => {
-                        // Resets don't follow the normal command execution flow
-                        // So do any reset processing here
-                        self.process_ppm_reset();
-                        // Don't notify OPM because it'll poll
-                        response.notify_opm = false;
-                        response.cci = Cci::new_reset_complete();
-                        self.set_cci_connector_change(&mut response.cci);
-                        return response;
-                    }
-                    PpmOutput::OpmNotifyBusy => {
-                        // Notify if notifications are enabled in general
-                        response.notify_opm = !self.ucsi.notifications_enabled.is_empty();
-                        response.cci.busy = true;
-                        self.set_cci_connector_change(&mut response.cci);
-                        return response;
-                    }
-                },
+                }
                 None => {
                     // No output from PPM state machine, nothing specific to send back
                     response.notify_opm = false;
