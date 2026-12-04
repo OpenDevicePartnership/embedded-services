@@ -823,7 +823,7 @@ dependencies = [
 [[package]]
 name = "embedded-usb-pd"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-usb-pd#adb509bcf4dc1d037fabd0f33b028a1693e8fdde"
+source = "git+https://github.com/OpenDevicePartnership/embedded-usb-pd#86ac9b61f869e70590ddbf95073aaba4d37cd20c"
 dependencies = [
  "bitfield 0.19.4",
  "bytemuck",
