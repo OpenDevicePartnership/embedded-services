@@ -123,7 +123,7 @@ let my_service = spawn_service!(
 
 ### Core Utilities (embedded-service crate)
 
-- **`GlobalRawMutex`**: `ThreadModeRawMutex` on ARM bare-metal, `CriticalSectionRawMutex` on RISC-V bare-metal and in tests/std
+- **`GlobalRawMutex`**: `PanicRawMutex` on ARM bare-metal, `CriticalSectionRawMutex` on other bare-metal targets and in tests/std
 - **`SyncCell<T>`**: `ThreadModeCell` on ARM, `CriticalSectionCell` elsewhere — interior mutability for embedded
 
 ## Key Conventions
@@ -163,7 +163,7 @@ The workspace enforces strict clippy lints (in root `Cargo.toml`). Key denials:
 
 - Async unit tests in `no_std`/Embassy-focused crates use `embassy_futures::block_on(async { ... })` to stay runtime-agnostic
 - Host-only async tests and integration tests may use `#[tokio::test]` in crates that depend on `tokio`
-- Dev-dependencies enable `std` features: `embassy-sync/std`, `embassy-time/std`, `critical-section/std`
+- Dev-dependencies enable `std` features: `embassy-time/std`, `critical-section/std`
 - `tokio` with `rt`, `macros`, `time` features is used to support `#[tokio::test]`-based host/integration tests
 - Tests are organized in `#[cfg(test)]` modules or dedicated `test/` subdirectories
 
