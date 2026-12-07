@@ -43,19 +43,21 @@ pub mod _macro_internal {
     pub use typenum;
 }
 
-/// Global Mutex type, ThreadModeRawMutex is used in a microcontroller context, whereas CriticalSectionRawMutex is used
-/// in a standard context for unit testing.
+/// Global Mutex type, PanicRawMutex is used in a Cortex-M microcontroller context, whereas CriticalSectionRawMutex is
+/// used elsewhere, including in a standard context for unit testing.
 ///
-/// Used because ThreadModeRawMutex is not unit test friendly
-/// but CriticalSectionRawMutex would incur a significant performance impact, since it disables interrupts.
+/// PanicRawMutex avoids the performance impact of CriticalSectionRawMutex, which disables interrupts, but panics in
+/// reentrant scenarios, i.e. when locked while already held. It is safe to share between tasks on the same executor,
+/// since the lock is never held across an `.await`, but not with interrupt handlers or other executors that can
+/// preempt the holder.
 ///
 /// Use `CriticalSectionRawMutex` for anything that's not Cortex-M.
 #[cfg(any(test, not(target_os = "none"), all(target_os = "none", not(target_arch = "arm"))))]
 pub type GlobalRawMutex = embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 
-/// Use `ThreadModeRawMutex` for anything that's Cortex-M
+/// Use `PanicRawMutex` for anything that's Cortex-M
 #[cfg(all(not(test), target_os = "none", target_arch = "arm"))]
-pub type GlobalRawMutex = embassy_sync::blocking_mutex::raw::ThreadModeRawMutex;
+pub type GlobalRawMutex = embassy_sync::blocking_mutex::raw::PanicRawMutex;
 
 /// AtomicUsize and Ordering re-exports. Uses core::sync::atomic if the target supports atomic operations,
 /// otherwise falls back to portable-atomic crate.
