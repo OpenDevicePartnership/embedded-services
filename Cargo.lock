@@ -529,7 +529,7 @@ dependencies = [
 [[package]]
 name = "embassy-imxrt"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embassy-imxrt#0e68fe138967b9469ecd952a702fc7e42852fe47"
+source = "git+https://github.com/OpenDevicePartnership/embassy-imxrt#1cb2d1ae4378b5e1bb0d7c99fed8421f3a353c8a"
 dependencies = [
  "cfg-if",
  "cortex-m",
