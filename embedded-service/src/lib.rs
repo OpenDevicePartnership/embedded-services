@@ -46,8 +46,10 @@ pub mod _macro_internal {
 /// Global Mutex type, PanicRawMutex is used in a Cortex-M microcontroller context, whereas CriticalSectionRawMutex is
 /// used elsewhere, including in a standard context for unit testing.
 ///
-/// PanicRawMutex avoids the performance impact of CriticalSectionRawMutex, which disables interrupts, but panics on
-/// contention, so it must not be shared with interrupt handlers or other threads.
+/// PanicRawMutex avoids the performance impact of CriticalSectionRawMutex, which disables interrupts, but panics in
+/// reentrant scenarios, i.e. when locked while already held. It is safe to share between tasks on the same executor,
+/// since the lock is never held across an `.await`, but not with interrupt handlers or other executors that can
+/// preempt the holder.
 ///
 /// Use `CriticalSectionRawMutex` for anything that's not Cortex-M.
 #[cfg(any(test, not(target_os = "none"), all(target_os = "none", not(target_arch = "arm"))))]
