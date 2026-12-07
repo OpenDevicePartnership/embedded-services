@@ -6,7 +6,7 @@ extern crate rt685s_evk_example;
 use defmt::info;
 use embassy_executor::Spawner;
 use embassy_imxrt::gpio::{self, Input, Inverter, Pull};
-use embassy_sync::blocking_mutex::raw::ThreadModeRawMutex;
+use embassy_sync::blocking_mutex::raw::PanicRawMutex;
 use embassy_sync::signal::Signal;
 use embassy_time::Duration;
 use embedded_services::comms::{self, EndpointID, Internal};
@@ -21,7 +21,7 @@ mod sender {
 
     pub struct Sender {
         pub tp: comms::Endpoint,
-        sn: Signal<ThreadModeRawMutex, Message>,
+        sn: Signal<PanicRawMutex, Message>,
     }
 
     impl Sender {
@@ -59,7 +59,7 @@ mod receiver {
 
     pub struct Receiver {
         pub tp: comms::Endpoint,
-        pub sn: Signal<ThreadModeRawMutex, Message>,
+        pub sn: Signal<PanicRawMutex, Message>,
     }
 
     impl Receiver {
