@@ -296,7 +296,7 @@ dependencies = [
  "embassy-time",
  "embedded-cfu-protocol",
  "embedded-services",
- "heapless 0.9.2",
+ "heapless 0.9.4",
  "log",
 ]
 
@@ -562,7 +562,7 @@ dependencies = [
  "embedded-io-async 0.7.0",
  "futures-core",
  "futures-sink",
- "heapless 0.9.2",
+ "heapless 0.9.4",
  "log",
  "mutex-traits",
 ]
@@ -602,7 +602,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "168297bf80aaf114b3c9ad589bf38b01b3009b9af7f97cd18086c5bbf96f5693"
 dependencies = [
  "embassy-executor-timer-queue",
- "heapless 0.9.2",
+ "heapless 0.9.4",
 ]
 
 [[package]]
@@ -780,7 +780,7 @@ dependencies = [
  "embedded-batteries-async",
  "embedded-cfu-protocol",
  "embedded-usb-pd",
- "heapless 0.9.2",
+ "heapless 0.9.4",
  "log",
  "mctp-rs",
  "num_enum",
@@ -963,9 +963,9 @@ dependencies = [
 
 [[package]]
 name = "heapless"
-version = "0.9.2"
+version = "0.9.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2af2455f757db2b292a9b1768c4b70186d443bcb3b316252d6b540aec1cd89ed"
+checksum = "411fdef4df93751117bd9ef8caa0e7f99c65dafec5bd84313eb8e2fdd75e32f2"
 dependencies = [
  "hash32",
  "stable_deref_trait",
@@ -1430,7 +1430,7 @@ dependencies = [
  "embassy-time",
  "embedded-services",
  "env_logger",
- "heapless 0.9.2",
+ "heapless 0.9.4",
  "log",
  "static_cell",
  "tokio",
@@ -1781,7 +1781,7 @@ dependencies = [
  "embedded-fans-async",
  "embedded-sensors-hal-async",
  "embedded-services",
- "heapless 0.9.2",
+ "heapless 0.9.4",
  "log",
  "uuid",
 ]
@@ -1968,7 +1968,7 @@ dependencies = [
  "embedded-services",
  "embedded-usb-pd",
  "env_logger",
- "heapless 0.9.2",
+ "heapless 0.9.4",
  "log",
  "paste",
  "power-policy-service",
