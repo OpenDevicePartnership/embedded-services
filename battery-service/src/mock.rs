@@ -32,6 +32,10 @@ where
 
 /// Convenience helper that repeatedly pings a fuel gauge to recover communication,
 /// backing off between attempts.
+#[expect(
+    clippy::result_unit_err,
+    reason = "Preserve the public mock API's success/failure-only result"
+)]
 pub async fn recover_state_machine<FG>(fuel_gauge: &FG) -> Result<(), ()>
 where
     FG: Lockable,
