@@ -1,0 +1,5 @@
+# embassy-embedded-hal with embassy-sync 0.9 needs Rust 1.100 (`core::mem::DropGuard`), newer than
+# the workspace's 1.90, so like examples/rt633 this example uses the default toolchain.
+[toolchain]
+targets = [ "thumbv8m.main-none-eabihf" ]
+components = [ "rust-src", "rustfmt", "llvm-tools-preview", "clippy" ]

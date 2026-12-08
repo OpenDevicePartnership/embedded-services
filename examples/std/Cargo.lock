@@ -199,7 +199,7 @@ dependencies = [
  "embassy-time",
  "embedded-cfu-protocol",
  "embedded-services",
- "heapless 0.9.4",
+ "heapless",
  "log",
 ]
 
@@ -411,17 +411,17 @@ checksum = "dc2d050bdc5c21e0862a89256ed8029ae6c290a93aecefc73084b3002cdebb01"
 
 [[package]]
 name = "embassy-sync"
-version = "0.8.0"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7bbd85cf5a5ae56bdf26f618364af642d1d0a4e245cdd75cd9aabda382f65a81"
+checksum = "23c06913a13bb2873162c05f7177f2f59c4835808a829c7c7315588463ae1c53"
 dependencies = [
- "cfg-if",
  "critical-section",
  "embedded-io-async 0.7.0",
  "futures-core",
  "futures-sink",
- "heapless 0.9.4",
+ "heapless",
  "log",
+ "mutex-traits",
 ]
 
 [[package]]
@@ -458,7 +458,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "168297bf80aaf114b3c9ad589bf38b01b3009b9af7f97cd18086c5bbf96f5693"
 dependencies = [
  "embassy-executor-timer-queue",
- "heapless 0.9.4",
+ "heapless",
 ]
 
 [[package]]
@@ -624,7 +624,7 @@ dependencies = [
  "embedded-batteries-async",
  "embedded-cfu-protocol",
  "embedded-usb-pd",
- "heapless 0.9.4",
+ "heapless",
  "log",
  "mctp-rs",
  "num_enum",
@@ -730,16 +730,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47d60b12902ba28e2730cd37e95b8c9223af2808df9e902d4df49588d1470606"
 dependencies = [
  "byteorder",
-]
-
-[[package]]
-name = "heapless"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0bfb9eb618601c89945a70e254898da93b13be0388091d42117462b265bb3fad"
-dependencies = [
- "hash32",
- "stable_deref_trait",
 ]
 
 [[package]]
@@ -1343,7 +1333,7 @@ dependencies = [
  "embedded-fans-async",
  "embedded-sensors-hal-async",
  "embedded-services",
- "heapless 0.9.4",
+ "heapless",
  "log",
  "uuid",
 ]
@@ -1380,7 +1370,7 @@ dependencies = [
 [[package]]
 name = "tps6699x"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/tps6699x?branch=stable-v0.1.y#747149304a79c49f6298dbe7c3ae7123e5c00382"
+source = "git+https://github.com/JamesHuard/tps6699x?rev=ea0e22a3e651a6c7880f821b874f95e58cf372a2#ea0e22a3e651a6c7880f821b874f95e58cf372a2"
 dependencies = [
  "bincode",
  "bitfield 0.19.2",
@@ -1391,7 +1381,7 @@ dependencies = [
  "embedded-hal-async",
  "embedded-io-async 0.6.1",
  "embedded-usb-pd",
- "heapless 0.8.0",
+ "heapless",
  "itertools 0.14.0",
  "log",
 ]
@@ -1470,7 +1460,7 @@ dependencies = [
  "embedded-hal-async",
  "embedded-services",
  "embedded-usb-pd",
- "heapless 0.9.4",
+ "heapless",
  "log",
  "static_cell",
  "tps6699x",

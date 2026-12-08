@@ -56,7 +56,7 @@ critical-section = "1.1"
 defmt = "0.3"
 embassy-futures = "0.1.2"
 embassy-imxrt = { git = "https://github.com/OpenDevicePartnership/embassy-imxrt", tag = "v0.1.0" }
-embassy-sync = "0.8"
+embassy-sync = "0.9"
 embassy-time = "0.5.1"
 embassy-time-driver = "0.2.2"
 embedded-batteries-async = "0.3"
@@ -83,12 +83,6 @@ tps6699x = { git = "https://github.com/OpenDevicePartnership/tps6699x", branch =
 tokio = { version = "1.42.0" }
 uuid = { version = "=1.17.0", default-features = false }
 
-[patch.crates-io]
-# No embassy-sync 0.8 release has `PanicRawMutex` or embassy-rs/embassy#7634. Same revision as
-# main (#1000): its embassy-sync matches the 0.9.0 release but is still versioned 0.8.0, so
-# `embassy-sync = "0.8"` requirements keep unifying on one copy.
-embassy-sync = { git = "https://github.com/embassy-rs/embassy", rev = "3a8eedfa2dd9def1317ea658e9fa14484b133bac" }
-
-# TODO: use an embassy-imxrt v0.1.x release with OpenDevicePartnership/embassy-imxrt#569.
-[patch."https://github.com/OpenDevicePartnership/embassy-imxrt"]
-embassy-imxrt = { git = "https://github.com/JamesHuard/embassy-imxrt-odp", rev = "ca964162f2757058a22350eca78cee13b33ef44b" }
+# TODO: remove once OpenDevicePartnership/tps6699x#168 (embassy-sync 0.9.0) is merged.
+[patch."https://github.com/OpenDevicePartnership/tps6699x"]
+tps6699x = { git = "https://github.com/JamesHuard/tps6699x", rev = "ea0e22a3e651a6c7880f821b874f95e58cf372a2" }

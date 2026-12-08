@@ -15,7 +15,7 @@ ignored = ["critical-section"]
 workspace = true
 
 [dependencies]
-embassy-sync = { version = "0.8", features = ["log", "std"] }
+embassy-sync = { version = "0.9", features = ["log"] }
 embassy-time = { version = "0.5.1", features = ["log", "std"] }
 embassy-executor = { version = "0.10.0", features = [
     "platform-std",
@@ -59,3 +59,7 @@ path = "src/bin/debug.rs"
 # Needed otherwise cargo will pull from git
 [patch."https://github.com/OpenDevicePartnership/embedded-services"]
 embedded-services = { path = "../../embedded-service" }
+
+# TODO: remove once OpenDevicePartnership/tps6699x#168 (embassy-sync 0.9.0) is merged.
+[patch."https://github.com/OpenDevicePartnership/tps6699x"]
+tps6699x = { git = "https://github.com/JamesHuard/tps6699x", rev = "ea0e22a3e651a6c7880f821b874f95e58cf372a2" }
