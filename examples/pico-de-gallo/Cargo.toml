@@ -22,8 +22,8 @@ workspace = true
 [dependencies]
 tokio = { version = "1.48.0", features = ["rt-multi-thread", "macros"] }
 embedded-services = { path = "../../embedded-service", features = ["log"] }
-embassy-sync = { version = "0.8", features = ["log"] }
-embassy-time = { version = "0.5.0", features = [
+embassy-sync = { version = "0.9", features = ["log"] }
+embassy-time = { version = "0.5.2", features = [
     "log",
     "std",
     "generic-queue-8",
@@ -43,7 +43,3 @@ bq40z50-rx = { version = "0.8", features = ["r5", "embassy-timeout"] }
 # Needed otherwise cargo will pull from git
 [patch."https://github.com/OpenDevicePartnership/embedded-services"]
 embedded-services = { path = "../../embedded-service" }
-
-[patch.crates-io]
-# TODO: drop once an embassy-sync release includes embassy-rs/embassy#7634
-embassy-sync = { git = "https://github.com/embassy-rs/embassy", rev = "3a8eedfa2dd9def1317ea658e9fa14484b133bac" }

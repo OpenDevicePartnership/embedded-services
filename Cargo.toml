@@ -86,9 +86,9 @@ embedded-io-async = "0.7.0"
 embedded-mcu-hal = "0.3.0"
 embassy-futures = "0.1.2"
 embassy-imxrt = { git = "https://github.com/OpenDevicePartnership/embassy-imxrt" }
-embassy-sync = "0.8"
-embassy-time = "0.5.1"
-embassy-time-driver = "0.2.2"
+embassy-sync = "0.9"
+embassy-time = "0.5.2"
+embassy-time-driver = "0.2.3"
 embedded-batteries-async = "0.3"
 embedded-cfu-protocol = { git = "https://github.com/OpenDevicePartnership/embedded-cfu" }
 embedded-hal = "1.0"
@@ -129,7 +129,3 @@ syn = "2.0"
 tokio = { version = "1.42.0" }
 uuid = { version = "=1.17.0", default-features = false }
 zerocopy = "0.8"
-
-[patch.crates-io]
-# TODO: drop once an embassy-sync release includes embassy-rs/embassy#7634
-embassy-sync = { git = "https://github.com/embassy-rs/embassy", rev = "3a8eedfa2dd9def1317ea658e9fa14484b133bac" }
