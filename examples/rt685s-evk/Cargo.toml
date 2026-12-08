@@ -33,7 +33,7 @@ embassy-imxrt = { git = "https://github.com/OpenDevicePartnership/embassy-imxrt"
 ] }
 
 embedded-mcu-hal = { version = "0.3.0", features = ["defmt"] }
-embassy-sync = { version = "0.8", features = ["defmt"] }
+embassy-sync = { version = "0.9", features = ["defmt"] }
 embassy-executor = { version = "0.10.0", features = [
     "platform-cortex-m",
     "executor-thread",
@@ -41,7 +41,7 @@ embassy-executor = { version = "0.10.0", features = [
     "defmt",
 ] }
 embassy-futures = "0.1.2"
-embassy-time = { version = "0.5.1", features = [
+embassy-time = { version = "0.5.2", features = [
     "defmt",
     "defmt-timestamp-uptime",
 ] }
@@ -77,8 +77,3 @@ zerocopy = "0.8"
 # Needed otherwise cargo will pull from git
 [patch."https://github.com/OpenDevicePartnership/embedded-services"]
 embedded-services = { path = "../../embedded-service" }
-
-[patch.crates-io]
-# TODO: drop once an embassy-sync release includes embassy-rs/embassy#7634
-embassy-sync = { git = "https://github.com/embassy-rs/embassy", rev = "3a8eedfa2dd9def1317ea658e9fa14484b133bac" }
-
