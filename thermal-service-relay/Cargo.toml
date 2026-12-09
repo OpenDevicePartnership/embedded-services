@@ -5,15 +5,29 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 
+[package.metadata.cargo-machete]
+ignored = ["log"]
+
 [dependencies]
+bitfield.workspace = true
 defmt = { workspace = true, optional = true }
 embedded-services.workspace = true
+embassy-time.workspace = true
+log = { workspace = true, optional = true }
+paste.workspace = true
 thermal-service-interface.workspace = true
 num_enum.workspace = true
+typenum.workspace = true
 uuid.workspace = true
+
+[dev-dependencies]
+critical-section = { workspace = true, features = ["std"] }
+embassy-time = { workspace = true, features = ["std", "generic-queue-8"] }
+tokio = { workspace = true, features = ["rt", "macros", "time"] }
 
 [lints]
 workspace = true
 
 [features]
-defmt = ["dep:defmt"]
+defmt = ["dep:defmt", "embedded-services/defmt", "thermal-service-interface/defmt"]
+log = ["dep:log", "embedded-services/log"]
