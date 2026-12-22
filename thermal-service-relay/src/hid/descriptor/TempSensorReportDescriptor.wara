@@ -1,0 +1,96 @@
+# TODO - these usage page / usages are provisional, we'll need to write up a HUTTR proposal and renumber these to whatever that lands on
+
+[[unit]]
+name = 'decikelvin'
+kelvin = [0.1, 1.0]
+
+[[unit]]
+name = 'millisecond'
+second = [0.001, 1.0]
+
+[[usagePage]]
+id = 0xFFED
+name = "Vendor Thermal Device"
+
+    [[usagePage.usage]]
+    id = 0x1
+    name = "Temperature Sensor Device"
+    types = ['CA']
+
+    [[usagePage.usage]]
+    id = 0x02
+    name = "Fan Device"
+    types = ['CA']
+
+    [[usagePage.usage]]
+    id = 0x10
+    name = "Device ID"
+    types = ['DV'] # string ID
+
+    [[usagePage.usage]]
+    id = 0x20
+    name = "Fan Speed"
+    types = ['DV']
+
+    [[usagePage.usage]]
+    id = 0x21
+    name = "Sensor Temperature"
+    types = ['DV']
+
+    [[usagePage.usage]]
+    id = 0x22
+    name = "Minimum Read Temperature"
+    types = ['DV']
+
+    [[usagePage.usage]]
+    id = 0x23
+    name = "Maximum Read Temperature"
+    types = ['DV']
+
+    [[usagePage.usage]]
+    id = 0x24
+    name = "Read Timeout"
+    types = ['DV']
+
+
+# Writing the feature report programs a one-time read of the temperature sensor (unsolicited
+# input report) that will fire when either of the following conditions is met:
+#  1. The amount of time specified by Read Timeout elapses since the programming of the timer, or
+#  2. The temperature sensor's value falls outside the range [Minimum Read Temperature, Maximum Read Temperature]
+#
+# Only one scheduled read can be programmed at a time. Programming a new read replaces the old one.
+#
+# Clearing a read without scheduling another in future can be achieved by setting min to the lowest value,
+# max to the highest level, and timeout to null.
+#
+[[applicationCollection]]
+usage = ['Vendor Thermal Device', 'Temperature Sensor Device']
+    [[applicationCollection.featureReport]]
+        [[applicationCollection.featureReport.variableItem]]
+        usage = ['Vendor Thermal Device', 'Device ID']
+        logicalValueRange = [0, 255] # ASCII string
+        count = 8
+        reportFlags = ['constant']
+
+        [[applicationCollection.featureReport.variableItem]]
+        usage = ['Vendor Thermal Device', 'Minimum Read Temperature']
+        logicalValueRange = [0, 4095]
+        unit = 'decikelvin'
+
+        [[applicationCollection.featureReport.variableItem]]
+        usage = ['Vendor Thermal Device', 'Maximum Read Temperature']
+        logicalValueRange = [0, 4095]
+        unit = 'decikelvin'
+
+        [[applicationCollection.featureReport.variableItem]]
+        usage = ['Vendor Thermal Device', 'Read Timeout']
+        logicalValueRange = [1, 2147483647]
+        unit = 'millisecond'
+        reportFlags = ['nullstate']
+        # any null value outside the logical range means no timeout.
+
+    [[applicationCollection.inputReport]]
+        [[applicationCollection.inputReport.variableItem]]
+        usage = ['Vendor Thermal Device', 'Sensor Temperature']
+        logicalValueRange = [0, 4095]
+        unit = 'decikelvin'
