@@ -1,0 +1,5 @@
+# The patched embassy-embedded-hal uses `core::mem::DropGuard`, stabilized in Rust 1.100.
+[toolchain]
+channel = "1.100"
+targets = [ "thumbv8m.main-none-eabihf" ]
+components = [ "rust-src", "rustfmt", "llvm-tools-preview", "clippy" ]

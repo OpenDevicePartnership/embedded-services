@@ -116,7 +116,7 @@ impl PowerPolicy {
     ///
     /// Returns true if the device was operating as a provider
     async fn remove_connected_provider(&self, device_id: DeviceId) -> bool {
-        if self.state.lock().await.connected_providers.remove(&device_id) {
+        if self.state.lock().await.connected_providers.swap_remove(&device_id) {
             // Determine total requested power draw
             let mut total_power_mw = 0;
             for device in self.context.devices().iter_only::<device::Device>() {

@@ -15,8 +15,8 @@ ignored = ["critical-section"]
 workspace = true
 
 [dependencies]
-embassy-sync = { version = "0.8", features = ["log", "std"] }
-embassy-time = { version = "0.5.1", features = ["log", "std"] }
+embassy-sync = { version = "0.9", features = ["log"] }
+embassy-time = { version = "0.5.2", features = ["log", "std"] }
 embassy-executor = { version = "0.10.0", features = [
     "platform-std",
     "executor-thread",

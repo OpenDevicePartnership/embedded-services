@@ -90,7 +90,7 @@ impl MockBus {
     fn sample_and_next(&self) -> f32 {
         self.samples[self
             .idx
-            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |idx| {
+            .try_update(Ordering::SeqCst, Ordering::SeqCst, |idx| {
                 Some((idx + 1) % self.samples.len())
             })
             .unwrap()]
