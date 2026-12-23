@@ -55,10 +55,10 @@ cortex-m-rt = "0.7.5"
 critical-section = "1.1"
 defmt = "0.3"
 embassy-futures = "0.1.2"
-embassy-imxrt = { git = "https://github.com/OpenDevicePartnership/embassy-imxrt", tag = "v0.1.0" }
+embassy-imxrt = { git = "https://github.com/OpenDevicePartnership/embassy-imxrt", tag = "v0.1.1" }
 embassy-sync = "0.9"
-embassy-time = "0.5.1"
-embassy-time-driver = "0.2.2"
+embassy-time = "0.5.2"
+embassy-time-driver = "0.2.3"
 embedded-batteries-async = "0.3"
 embedded-cfu-protocol = { git = "https://github.com/OpenDevicePartnership/embedded-cfu", tag = "v0.1.0" }
 embedded-hal = "1.0"
@@ -79,10 +79,6 @@ serde = { version = "1.0.*", default-features = false }
 static_cell = "2.1.0"
 toml = { version = "0.8", default-features = false }
 syn = "2.0"
-tps6699x = { git = "https://github.com/OpenDevicePartnership/tps6699x", branch = "stable-v0.1.y" }
+tps6699x = { git = "https://github.com/OpenDevicePartnership/tps6699x", tag = "v0.1.3" }
 tokio = { version = "1.42.0" }
 uuid = { version = "=1.17.0", default-features = false }
-
-# TODO: remove once OpenDevicePartnership/tps6699x#168 (embassy-sync 0.9.0) is merged.
-[patch."https://github.com/OpenDevicePartnership/tps6699x"]
-tps6699x = { git = "https://github.com/JamesHuard/tps6699x", rev = "ea0e22a3e651a6c7880f821b874f95e58cf372a2" }

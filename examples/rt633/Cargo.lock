@@ -52,7 +52,7 @@ version = "0.1.0"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-batteries-async",
  "embedded-services",
@@ -361,7 +361,7 @@ version = "0.6.0"
 source = "git+https://github.com/embassy-rs/embassy?rev=cc6ca368231df700997ba2d60bf0878595fb09d2#cc6ca368231df700997ba2d60bf0878595fb09d2"
 dependencies = [
  "embassy-futures",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-hal 0.2.7",
  "embedded-hal 1.0.0",
@@ -411,9 +411,9 @@ checksum = "dc2d050bdc5c21e0862a89256ed8029ae6c290a93aecefc73084b3002cdebb01"
 
 [[package]]
 name = "embassy-hal-internal"
-version = "0.3.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "95285007a91b619dc9f26ea8f55452aa6c60f7115a4edc05085cd2bd3127cd7a"
+checksum = "568659fc53866d3d85c60fa33723fb751aa69e71507634fc2c19e7649432fb75"
 dependencies = [
  "cortex-m",
  "critical-section",
@@ -424,7 +424,7 @@ dependencies = [
 [[package]]
 name = "embassy-imxrt"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embassy-imxrt?tag=v0.1.0#6524cbabcc12016f1aea4c0ffa2f1354c3f8c6d1"
+source = "git+https://github.com/OpenDevicePartnership/embassy-imxrt?tag=v0.1.1#dfc391f2dbbf2e85ac21ea11535857f5dbefb4aa"
 dependencies = [
  "cfg-if",
  "cortex-m",
@@ -435,7 +435,7 @@ dependencies = [
  "embassy-embedded-hal",
  "embassy-futures",
  "embassy-hal-internal",
- "embassy-sync 0.8.0",
+ "embassy-sync",
  "embassy-time",
  "embassy-time-driver",
  "embassy-time-queue-utils",
@@ -458,21 +458,6 @@ dependencies = [
  "paste",
  "rand_core",
  "storage_bus",
-]
-
-[[package]]
-name = "embassy-sync"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7bbd85cf5a5ae56bdf26f618364af642d1d0a4e245cdd75cd9aabda382f65a81"
-dependencies = [
- "cfg-if",
- "critical-section",
- "defmt 1.0.1",
- "embedded-io-async 0.7.0",
- "futures-core",
- "futures-sink",
- "heapless",
 ]
 
 [[package]]
@@ -650,7 +635,7 @@ dependencies = [
  "cortex-m-rt",
  "critical-section",
  "defmt 0.3.100",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-batteries-async",
  "embedded-cfu-protocol",
@@ -712,7 +697,7 @@ dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
  "embassy-imxrt",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embedded-services",
  "mctp-rs",
 ]
@@ -1129,7 +1114,7 @@ dependencies = [
  "embassy-embedded-hal",
  "embassy-executor",
  "embassy-imxrt",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-batteries-async",
  "embedded-services",
