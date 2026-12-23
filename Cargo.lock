@@ -132,7 +132,7 @@ version = "0.1.0"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-batteries-async",
  "embedded-services",
@@ -292,7 +292,7 @@ version = "0.1.0"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-cfu-protocol",
  "embedded-services",
@@ -389,7 +389,7 @@ dependencies = [
  "bbq2",
  "critical-section",
  "defmt 0.3.100",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embedded-services",
  "log",
  "rtt-target",
@@ -465,19 +465,16 @@ checksum = "48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719"
 [[package]]
 name = "embassy-embedded-hal"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b0641612053b2f34fc250bb63f6630ae75de46e02ade7f457268447081d709ce"
+source = "git+https://github.com/embassy-rs/embassy?rev=cc6ca368231df700997ba2d60bf0878595fb09d2#cc6ca368231df700997ba2d60bf0878595fb09d2"
 dependencies = [
  "embassy-futures",
- "embassy-hal-internal 0.4.0",
- "embassy-sync 0.8.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-hal 0.2.7",
  "embedded-hal 1.0.0",
  "embedded-hal-async",
  "embedded-storage",
  "embedded-storage-async",
- "nb 1.1.0",
 ]
 
 [[package]]
@@ -491,15 +488,6 @@ name = "embassy-futures"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dc2d050bdc5c21e0862a89256ed8029ae6c290a93aecefc73084b3002cdebb01"
-
-[[package]]
-name = "embassy-hal-internal"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f10ce10a4dfdf6402d8e9bd63128986b96a736b1a0a6680547ed2ac55d55dba"
-dependencies = [
- "num-traits",
-]
 
 [[package]]
 name = "embassy-hal-internal"
@@ -526,8 +514,8 @@ dependencies = [
  "document-features",
  "embassy-embedded-hal",
  "embassy-futures",
- "embassy-hal-internal 0.5.0",
- "embassy-sync 0.9.0",
+ "embassy-hal-internal",
+ "embassy-sync",
  "embassy-time",
  "embassy-time-driver",
  "embassy-time-queue-utils",
@@ -550,20 +538,6 @@ dependencies = [
  "paste",
  "rand_core",
  "storage_bus",
-]
-
-[[package]]
-name = "embassy-sync"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7bbd85cf5a5ae56bdf26f618364af642d1d0a4e245cdd75cd9aabda382f65a81"
-dependencies = [
- "cfg-if",
- "critical-section",
- "embedded-io-async 0.7.0",
- "futures-core",
- "futures-sink",
- "heapless 0.9.4",
 ]
 
 [[package]]
@@ -788,7 +762,7 @@ dependencies = [
  "critical-section",
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embassy-time-driver",
  "embedded-batteries-async",
@@ -884,7 +858,7 @@ dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
  "embassy-imxrt",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embedded-services",
  "log",
  "mctp-rs",
@@ -998,7 +972,7 @@ dependencies = [
  "critical-section",
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-hal 1.0.0",
  "embedded-hal-async",
@@ -1122,7 +1096,7 @@ dependencies = [
  "bitflags 2.9.4",
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-hal 1.0.0",
  "embedded-services",
@@ -1335,7 +1309,7 @@ dependencies = [
  "critical-section",
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embedded-storage-async",
  "partition-manager-macros",
 ]
@@ -1401,7 +1375,7 @@ dependencies = [
  "crc",
  "defmt 0.3.100",
  "embassy-imxrt",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-services",
  "log",
@@ -1440,7 +1414,7 @@ dependencies = [
  "critical-section",
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-services",
  "env_logger",
@@ -1790,7 +1764,7 @@ version = "0.1.0"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-fans-async",
  "embedded-sensors-hal-async",
@@ -1894,7 +1868,7 @@ dependencies = [
  "bitfield 0.19.2",
  "defmt 0.3.100",
  "device-driver",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-hal 1.0.0",
  "embedded-hal-async",
@@ -1975,7 +1949,7 @@ dependencies = [
  "critical-section",
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.9.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-cfu-protocol",
  "embedded-hal-async",

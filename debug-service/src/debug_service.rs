@@ -127,7 +127,7 @@ pub async fn host_endpoint_id() -> EndpointID {
 ///
 /// This creates (or reuses) a single [`Service`] instance backed by the
 /// provided transport [`comms::Endpoint`], then registers its internal
-/// endpoint so messages addressed to [`EndpointID::Internal(Internal::Debug)`]
+/// endpoint so messages addressed to `EndpointID::Internal(Internal::Debug)`
 /// are dispatched to the service's [`comms::MailboxDelegate`] implementation.
 ///
 /// Behavior:
