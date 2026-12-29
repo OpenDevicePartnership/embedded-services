@@ -186,7 +186,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        msrv: ["1.100"]
+        msrv: ["1.90"]
         target: [x86_64-unknown-linux-gnu, thumbv8m.main-none-eabihf]
     name: ubuntu / ${{ matrix.msrv }} / ${{ matrix.target }}
     steps:
@@ -197,15 +197,18 @@ jobs:
         uses: dtolnay/rust-toolchain@master
         with:
           toolchain: ${{ matrix.msrv }}
+          targets: ${{ matrix.target }}
       - name: Download Cargo.lock files
         if: ${{ inputs.download-lockfiles }}
         uses: actions/download-artifact@v4
         with:
           name: updated-lock-files
+      # rust-toolchain.toml overrides the default toolchain, so select the msrv explicitly.
+      # espi-service is excluded because it declares a newer rust-version than the workspace.
       - name: cargo +${{ matrix.msrv }} check
         run: |
-          cargo check -F log --locked --target ${{ matrix.target }}
-          cargo check -F defmt --locked --target ${{ matrix.target }}
+          cargo +${{ matrix.msrv }} check -F log --locked --target ${{ matrix.target }} --workspace --exclude espi-service
+          cargo +${{ matrix.msrv }} check -F defmt --locked --target ${{ matrix.target }} --workspace --exclude espi-service
 
   check-arm-examples:
     runs-on: ubuntu-latest
